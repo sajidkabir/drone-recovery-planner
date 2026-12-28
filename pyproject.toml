@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "drone-recovery-planner"
+version = "0.1.0"
+description = "Parachute recovery planning for small drones: canopy sizing, deployment altitude loss, opening load, wind drift, and touchdown energy"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sajid Kabir Saji" }]
+requires-python = ">=3.10"
+keywords = ["uav", "drone", "parachute", "recovery", "sora", "ground-risk", "aviation", "safety"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Homepage = "https://github.com/sajidkabir/drone-recovery-planner"
+Repository = "https://github.com/sajidkabir/drone-recovery-planner"
+Issues = "https://github.com/sajidkabir/drone-recovery-planner/issues"
+Changelog = "https://github.com/sajidkabir/drone-recovery-planner/blob/main/CHANGELOG.md"
+
+[project.scripts]
+drone-recovery = "drone_recovery_planner.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/drone_recovery_planner"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
